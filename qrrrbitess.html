@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página Verde y Amarilla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-oscuro: #1f5f2b;
+      --verde-claro: #72b74f;
+      --amarillo: #f4d35e;
+      --amarillo-suave: #fff1b8;
+      --fondo: #f6f7ea;
+      --texto: #1b2a16;
+      --borde: #b7c19d;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Merriweather', Georgia, serif;
+      background: radial-gradient(circle at top left, var(--amarillo-suave), var(--fondo));
+      color: var(--texto);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-claro));
+      padding: 30px 20px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto 50px;
+      padding: 0 20px;
+    }
+
+    .seccion {
+      background: white;
+      border: 2px solid var(--borde);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 24px rgba(31, 95, 43, 0.08);
+    }
+
+    .seccion:nth-child(odd) {
+      border-color: var(--verde-claro);
+    }
+
+    .seccion:nth-child(even) {
+      border-color: var(--amarillo);
+    }
+
+    .seccion h2 {
+      margin-top: 0;
+      color: var(--verde-oscuro);
+    }
+
+    .contenido {
+      min-height: 120px;
+      background: var(--amarillo-suave);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+      font-size: 1rem;
+    }
+
+    .zona-entrada {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 2px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    button {
+      width: fit-content;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--amarillo));
+      box-shadow: 0 10px 18px rgba(31, 95, 43, 0.18);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px rgba(31, 95, 43, 0.24);
+    }
+
+    .enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .enlace-boton {
+      background: var(--amarillo);
+      color: var(--verde-oscuro);
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 2px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .enlace-boton:hover {
+      background: var(--amarillo-suave);
+      border-color: var(--verde-claro);
+    }
+
+    /* Imagenes en fila */
+    .imagen-row {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 1100px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    .imagen-row img {
+      width: 100%;
+      max-width: 540px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 3px solid rgba(27,42,22,0.06);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      background: #fff;
+      filter: saturate(1.05);
+    }
+
+    .imagen-row img#imagen-2 {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      object-position: center;
+      max-width: 540px;
+    }
+
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.2), rgba(0,0,0,0.35));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-bar {
+      width: 240px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #72b74f 0%, #f4d35e 48%, #72b74f 100%);
+      box-shadow: 0 0 20px rgba(114, 183, 79, 0.45), 0 0 40px rgba(244, 211, 94, 0.3);
+      animation: loader-slide 1.6s ease infinite;
+    }
+
+    .loaded .loader-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    @keyframes loader-slide {
+      0% { transform: translateX(-55%); }
+      50% { transform: translateX(55%); }
+      100% { transform: translateX(-55%); }
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(31,95,43,0.98), rgba(114,183,79,0.95));
+      padding: 38px 20px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 30px rgba(31, 95, 43, 0.35);
+      border-bottom: 2px solid rgba(255,255,255,0.18);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      text-shadow: 0 0 18px rgba(255,255,255,0.45);
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      opacity: 0.92;
+      text-shadow: 0 0 14px rgba(0,0,0,0.1);
+    }
+
+    .seccion {
+      background: rgba(255,255,255,0.96);
+      border: 2px solid rgba(183,193,157,0.75);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(31, 95, 43, 0.10);
+      backdrop-filter: blur(8px);
+    }
+
+    .contenido {
+      min-height: 120px;
+      background: linear-gradient(180deg, var(--amarillo-suave), rgba(244,211,94,0.12));
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+      font-size: 1rem;
+      box-shadow: inset 0 0 18px rgba(114,183,79,0.08);
+    }
+
+    .enlace-boton {
+      background: linear-gradient(135deg, var(--amarillo), #95c54e);
+      color: var(--verde-oscuro);
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .enlace-boton:hover {
+      background: linear-gradient(135deg, #fff29e, #d0f091);
+      border-color: rgba(114,183,79,0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(114,183,79,0.28);
+      filter: brightness(1.05);
+    }
+
+    .enlace-boton:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .imagen-row { flex-direction: column; gap: 12px; }
+      .imagen-row img { height: 180px; max-width: 100%; }
+      .seccion {
+        padding: 18px;
+      }
+
+      textarea {
+        min-height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-overlay">
+    <div class="loader-bar"></div>
+  </div>
+  <div class="imagen-row">
+    <img src="WhatsApp Image 2026-06-20 at 16.15.21.jpeg" alt="Imagen 1" />
+    <img id="imagen-2" src="WhatsApp Image 2026-06-20 at 16.15.22.jpeg" alt="Imagen 2" />
+  </div>
+  <header>
+    <h1>Más información sobre nuestro proyecto !</h1>
+    <p>Sobre nuestro resumen, código, qué lenguajes de programación, de marcado y de estilo utilizamos. . .</p>
+  </header>
+
+  <main>
+    <section class="seccion" id="seccion-1">
+      <h2>INTRODUCCIÓN</h2>
+      <div class="contenido" id="contenido-1">La interacción constante de los adolescentes en entornos virtuales, que abarca desde redes sociales hasta videojuegos en línea, ha generado una exposición masiva de información privada sin que exista una conciencia real sobre los riesgos asociados. </div>
+    </section>
+
+    <section class="seccion" id="seccion-2">
+      <h2>SOBRE LOS LENGUAJES. . .</h2>
+      <div class="contenido" id="contenido-2">Explica aquí tus ideas, proyectos o lo que quieras destacar.</div>
+    </section>
+
+    <section class="seccion" id="seccion-3">
+      <h2>SOBRE EL DISEÑO. . .</h2>
+      <div class="contenido" id="contenido-3">Agrega tu contacto, citas finales o próximos pasos.</div>
+    </section>
+
+    <div class="enlaces">
+      <a id="boton-interesante" class="enlace-boton" href="#seccion-1">¡Interesante!</a>
+    </div>
+  </main>
+
+  <script>
+    const textos = {
+      1: "La interacción constante de los adolescentes en entornos virtuales, que abarca desde redes sociales hasta videojuegos en línea, ha generado una exposición masiva de información privada sin que exista una conciencia real sobre los riesgos asociados. Esta situación plantea el desafío de responder cómo se puede desarrollar una página web educativa que fortalezca la protección de datos personales en la institución.",
+      2: "Utilizamos HTML5 para que la página sea compatible con cualquier dispositivo moderno, asegurando que la arquitectura del sitio sea sólida. Luego, decidims usar CSS3 para el diseño y presentación visual, controlando la apariencia estética de la interfaz. Y, por último, decidimos incorporar el lenguaje de alto nivel JavaScript; el uso de este lenguaje de programación nos ayuda a construir la lógica de la página y también a dar una respuesta inmediata a las opciones que elijan los estudiantes.",
+      3: "Incorporamos los distinguidos colores verde y amarillo no solo por ser los tonos representativos de nuestra institución educativa, sino también en respuesta a los resultados arrojados de nuestra encuesta, específicamente refiriéndonos a la pregunta número 8: ¿Prefieres una página web con iconos claros y botones visibles en lugar de una que solo tiene texto?"
+    };
+
+    Object.entries(textos).forEach(([clave, valor]) => {
+      const elemento = document.getElementById(`contenido-${clave}`);
+      if (elemento) {
+        elemento.textContent = valor;
+      }
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.body.classList.add('loaded');
+      }, 1200);
+    });
+
+    const botonInteresante = document.getElementById('boton-interesante');
+    botonInteresante.addEventListener('click', () => {
+      createConfetti();
+    });
+
+    function createConfetti() {
+      const colors = ['#72b74f', '#f4d35e', '#dbeaa7', '#a5c75b'];
+      const container = document.createElement('div');
+      container.className = 'confetti-container';
+      document.body.appendChild(container);
+
+      const count = 90;
+      for (let i = 0; i < count; i++) {
+        const confetti = document.createElement('span');
+        const size = Math.random() * 9 + 6;
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size * 0.35}px`;
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.position = 'absolute';
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.top = '0%';
+        confetti.style.opacity = `${Math.random() * 0.8 + 0.4}`;
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confetti.style.borderRadius = '3px';
+        container.appendChild(confetti);
+
+        const destX = (Math.random() - 0.5) * 300;
+        const destY = 320 + Math.random() * 220;
+        const rotation = Math.random() * 720;
+        const duration = 1100 + Math.random() * 700;
+
+        confetti.animate([
+          { transform: `translate(0,0) rotate(${Math.random() * 360}deg)`, opacity: 1 },
+          { transform: `translate(${destX}px, ${destY}px) rotate(${rotation}deg)`, opacity: 0 }
+        ], {
+          duration,
+          easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+          delay: Math.random() * 120
+        });
+      }
+
+      setTimeout(() => {
+        container.remove();
+      }, 1900);
+    }
+  </script>
+</body>
+</html>
